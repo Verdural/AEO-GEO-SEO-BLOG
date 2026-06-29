@@ -10,8 +10,9 @@ __pycache__/
 dist/
 build/
 
-# Pipeline workspace (intermediate files, not final output)
-_Workspace/
+# Pipeline files
+_Workspace/   # intermediate JSON between stages
+_Output/      # generated .md files (publish to CMS separately)
 
 # IDE
 .vscode/
