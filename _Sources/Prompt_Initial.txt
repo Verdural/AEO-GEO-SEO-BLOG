@@ -1,0 +1,23 @@
+## Prompt Initial
+Using the three engine model, i would like you to help me create a new project named "AEO-GEO-SEO-BLOG" for a blogging system. 
+I want you to follow the folder structure. three engine model: 
+- Architect, you, the brain who thinks, plans and decides. 
+- Blueprints: sops, plans 
+- Equipment: python scripts. 
+Everything else must center around this structure. The idea is to have a blogging system, where i can just give you a topic and you create the blog. 
+I will share a couple of repos for you to get the right skills to create the most optimised blogs.
+
+
+---
+## Utiliser les bons Skills
+Now i know there might be conflicting seo ans geo skills in both repo. To avoid confusion i would like you to route to the best one for specific task, but before please tell me which ones are conflicting.
+
+## Create a Subagent for Topics Research
+Lets try writing a blog article then
+Create a subagent that finds the latest trends in any topic i will give you, and suggests the hotest ones with big potential to go viral
+
+## Après Creation du Subagent
+Register all and exit
+
+## Lancer la Recherche avec le Subagent
+Research skin care topics in the US

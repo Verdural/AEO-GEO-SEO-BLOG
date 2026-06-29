@@ -1,0 +1,2 @@
+github.com/AgriciDaniel/claude-blog
+github.com/zarahunter/seo-geo-skills
