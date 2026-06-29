@@ -44,3 +44,5 @@ def test_apply_seo_adds_internal_link_placeholders(sample_draft):
     result = apply_seo(sample_draft, sop_content="")
     assert "{{INTERNAL_LINK_1}}" in result["fr"]["body"]
     assert "{{INTERNAL_LINK_1}}" in result["en"]["body"]
+    assert "{{INTERNAL_LINK_2}}" in result["fr"]["body"]
+    assert "{{INTERNAL_LINK_2}}" in result["en"]["body"]

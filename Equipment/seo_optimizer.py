@@ -19,6 +19,7 @@ def format_meta(meta: str, lang: str, min_length: int = 150, max_length: int = 1
     cta = FR_CTA if lang == "fr" else EN_CTA
     if len(meta) > max_length:
         return meta[: max_length - 1] + "…"
+    # Only append CTA if meta is short — metas already ≥150 chars are considered complete
     if len(meta) < min_length and PLATFORM_NAME not in meta:
         candidate = meta + cta
         if len(candidate) <= max_length:
@@ -28,6 +29,8 @@ def format_meta(meta: str, lang: str, min_length: int = 150, max_length: int = 1
 
 
 def apply_seo(draft: dict, sop_content: str) -> dict:
+    if draft.get("seo_applied"):
+        return draft
     for lang in ("fr", "en"):
         article = draft[lang]
         article["title"] = format_title(article["title"])
