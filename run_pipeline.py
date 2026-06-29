@@ -22,19 +22,18 @@ def run() -> None:
     geo_optimizer.run()
 
     print("[5/5] Publishing...")
-    retries = 0
     paths = None
-    while retries <= QUALITY_GATE_RETRIES:
+    # Allow up to QUALITY_GATE_RETRIES rewrite attempts after the initial try
+    for attempt in range(QUALITY_GATE_RETRIES + 1):
         try:
             paths = publisher.run()
             break
         except ValueError as e:
-            retries += 1
-            if retries > QUALITY_GATE_RETRIES:
+            if attempt == QUALITY_GATE_RETRIES:
                 print(f"\n  Quality gate failed after {QUALITY_GATE_RETRIES} retries:")
                 print(f"  {e}")
                 sys.exit(1)
-            print(f"  Quality gate failed (attempt {retries}/{QUALITY_GATE_RETRIES}), rewriting...")
+            print(f"  Quality gate failed (attempt {attempt + 1}/{QUALITY_GATE_RETRIES}), rewriting...")
             blog_writer.run()
             seo_optimizer.run()
             geo_optimizer.run()

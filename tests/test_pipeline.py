@@ -162,3 +162,60 @@ def test_pipeline_updates_memory_after_success(mocker, tmp_path):
     run_pipeline.run()
 
     add_mock.assert_called_once_with("Meilleur parking ORY pas cher")
+
+
+def test_pipeline_exits_on_quality_gate_exhaustion(mocker, tmp_path):
+    import Equipment.config as cfg
+    import Equipment.workspace as ws
+
+    mocker.patch.object(cfg, "WORKSPACE_DIR", tmp_path)
+    mocker.patch.object(cfg, "OUTPUT_DIR", tmp_path / "output")
+    mocker.patch.object(ws, "WORKSPACE_DIR", tmp_path)
+
+    sample_topics = {
+        "generated_at": "2026-06-29T10:00:00",
+        "vertical": "easyparking",
+        "topics": [
+            {
+                "rank": 1,
+                "title_fr": "Comment économiser sur le parking CDG",
+                "title_en": "How to save on parking at CDG",
+                "airport_code": "CDG",
+                "airport_name_fr": "Aéroport Charles de Gaulle",
+                "airport_name_en": "Charles de Gaulle Airport",
+                "score": 82.5,
+                "score_breakdown": {"volume": 33.0, "recency": 28.0, "aeo": 21.5},
+                "keywords_fr": ["parking CDG pas cher"],
+                "keywords_en": ["cheap parking CDG"],
+                "template": "how-to",
+                "has_question_intent": True,
+            }
+        ],
+    }
+
+    def mock_trend_run():
+        (tmp_path / "topics.json").write_text(
+            json.dumps(sample_topics), encoding="utf-8"
+        )
+
+    body = "EasyParking.one aide. " + "mot " * 1300
+    mock_blog_response = {
+        "fr": {"title": "T", "meta_description": "M", "slug": "s", "body": body, "faq": []},
+        "en": {"title": "T", "meta_description": "M", "slug": "s", "body": body, "faq": []},
+    }
+    mock_message = mocker.MagicMock()
+    mock_message.content = [mocker.MagicMock(text=json.dumps(mock_blog_response))]
+    mock_message.stop_reason = "end_turn"
+    mock_client = mocker.MagicMock()
+    mock_client.messages.create.return_value = mock_message
+    mocker.patch("anthropic.Anthropic", return_value=mock_client)
+    mocker.patch("Equipment.trend_finder.run", side_effect=mock_trend_run)
+    mocker.patch("Equipment.memory.get_written_topics", return_value=[])
+    mocker.patch("Equipment.publisher.run", side_effect=ValueError("Quality gate failed: fr: word count too low"))
+
+    import run_pipeline
+    import pytest
+    with pytest.raises(SystemExit) as exc_info:
+        run_pipeline.run()
+
+    assert exc_info.value.code == 1
