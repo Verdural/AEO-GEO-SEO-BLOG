@@ -25,7 +25,7 @@
 
 ## Internal Links
 - Minimum 2 internal link placeholders per article
-- Format: `[Anchor text]({{INTERNAL_LINK_1}})` and `({{INTERNAL_LINK_2}})`
+- Format: `[Anchor text]({{INTERNAL_LINK_1}})` and `[Anchor text]({{INTERNAL_LINK_2}})`
 - Placeholders are replaced when CMS is connected (v2)
 
 ## Alt Text (future use)
