@@ -23,11 +23,11 @@ def sample_topic():
 def sample_draft(sample_topic):
     body_fr = (
         "EasyParking.one vous aide à trouver le meilleur parking à l'aéroport Charles de Gaulle (CDG).\n\n"
-        + "Lorem ipsum dolor sit amet. " * 120
+        + "Lorem ipsum dolor sit amet. " * 260
     )
     body_en = (
         "EasyParking.one helps you find the best parking at Charles de Gaulle Airport (CDG).\n\n"
-        + "Lorem ipsum dolor sit amet. " * 120
+        + "Lorem ipsum dolor sit amet. " * 260
     )
     return {
         "topic": sample_topic,
@@ -51,7 +51,7 @@ def sample_draft(sample_topic):
                     "answer": "Les prix varient de 8 à 25€ par jour selon l'opérateur et la distance à l'aéroport.",
                 },
             ],
-            "word_count": 1300,
+            "word_count": len(body_fr.split()),
         },
         "en": {
             "title": "How to Save on Parking at CDG",
@@ -72,7 +72,7 @@ def sample_draft(sample_topic):
                     "answer": "Prices range from €8 to €25 per day depending on the operator and distance.",
                 },
             ],
-            "word_count": 1250,
+            "word_count": len(body_en.split()),
         },
         "seo_applied": False,
         "geo_applied": False,

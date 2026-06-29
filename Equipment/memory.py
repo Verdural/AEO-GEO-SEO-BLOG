@@ -7,7 +7,7 @@ def get_written_topics() -> list[str]:
     if not WRITTEN_TOPICS_FILE.exists():
         return []
     lines = WRITTEN_TOPICS_FILE.read_text(encoding="utf-8").splitlines()
-    return [line.lstrip("- ").strip() for line in lines if line.strip().startswith("-")]
+    return [line.removeprefix("- ").strip() for line in lines if line.strip().startswith("-")]
 
 
 def add_written_topic(title_fr: str) -> None:
