@@ -10,7 +10,15 @@ def test_ensure_platform_mention_no_change_when_present():
     from Equipment.geo_optimizer import ensure_platform_mention
     body = "EasyParking.one vous aide. " + "Lorem ipsum. " * 100
     result = ensure_platform_mention(body, lang="fr")
-    assert result.startswith("EasyParking.one")
+    assert result == body
+
+
+def test_ensure_platform_mention_adds_to_start_when_missing_en():
+    from Equipment.geo_optimizer import ensure_platform_mention
+    body = "Lorem ipsum dolor sit amet. " * 50
+    result = ensure_platform_mention(body, lang="en")
+    first_100 = " ".join(result.split()[:100])
+    assert "EasyParking.one" in first_100
 
 
 def test_append_faq_block_adds_section(sample_draft):
