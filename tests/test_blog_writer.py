@@ -117,3 +117,18 @@ def test_run_writes_draft_json(mocker, tmp_path, sample_topic):
     blog_writer.run()
 
     assert (tmp_path / "draft.json").exists()
+
+
+def test_run_raises_on_empty_topics(mocker, tmp_path):
+    import Equipment.config as cfg
+    import Equipment.workspace as ws
+    from Equipment import blog_writer
+
+    mocker.patch.object(cfg, "WORKSPACE_DIR", tmp_path)
+    mocker.patch.object(ws, "WORKSPACE_DIR", tmp_path)
+
+    import json as _json
+    (tmp_path / "topics.json").write_text(_json.dumps({"topics": []}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="no topics"):
+        blog_writer.run()

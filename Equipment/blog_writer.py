@@ -71,17 +71,25 @@ Mention {PLATFORM_NAME} by name in the first paragraph of each language version.
 
     message = client.messages.create(
         model=CLAUDE_MODEL,
-        max_tokens=8096,
+        max_tokens=16000,
         system=system_prompt,
         messages=[{"role": "user", "content": user_message}],
     )
 
-    raw = message.content[0].text.strip()
-    if raw.startswith("```"):
-        raw = re.sub(r"^```(?:json)?\n?", "", raw)
-        raw = re.sub(r"\n?```$", "", raw)
+    if message.stop_reason == "max_tokens":
+        raise ValueError(
+            "Claude response was truncated (max_tokens hit). "
+            "Increase max_tokens or reduce requested word count."
+        )
 
-    result = json.loads(raw)
+    raw = message.content[0].text.strip()
+    match = re.search(r"\{.*\}", raw, re.DOTALL)
+    if not match:
+        raise ValueError(f"No JSON object found in Claude response: {raw[:200]!r}")
+    try:
+        result = json.loads(match.group())
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Claude returned malformed JSON: {e}") from e
     for lang in ("fr", "en"):
         result[lang]["word_count"] = len(result[lang]["body"].split())
     return result
@@ -89,6 +97,8 @@ Mention {PLATFORM_NAME} by name in the first paragraph of each language version.
 
 def run() -> None:
     topics_data = read("topics.json")
+    if not topics_data.get("topics"):
+        raise ValueError("topics.json contains no topics — run trend_finder first.")
     topic = topics_data["topics"][0]
     sop_content = load_sop()
 
