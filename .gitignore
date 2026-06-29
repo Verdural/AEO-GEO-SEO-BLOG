@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Pipeline workspace (intermediate files, not final output)
+_Workspace/
+
+# IDE
+.vscode/
+.idea/
