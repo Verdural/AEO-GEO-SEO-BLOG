@@ -13,7 +13,7 @@ def test_validate_passes_for_valid_draft(sample_draft):
 def test_validate_fails_if_word_count_too_low(sample_draft):
     sample_draft["seo_applied"] = True
     sample_draft["geo_applied"] = True
-    sample_draft["fr"]["word_count"] = 800
+    sample_draft["fr"]["body"] = "Too short body."
     from Equipment.publisher import validate
     errors = validate(sample_draft)
     assert any("word count" in e for e in errors)
@@ -85,7 +85,7 @@ def test_publish_raises_on_quality_failure(sample_draft):
     from Equipment.publisher import publish
     sample_draft["seo_applied"] = True
     sample_draft["geo_applied"] = True
-    sample_draft["fr"]["word_count"] = 500
+    sample_draft["fr"]["body"] = "Too short."
 
     with pytest.raises(ValueError, match="Quality gate failed"):
         publish(sample_draft)

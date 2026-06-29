@@ -50,7 +50,7 @@ def run() -> None:
     draft = read("draft.json")
     draft = apply_geo(draft)
     write("draft.json", draft)
-    print("  GEO/AEO layer applied → _Workspace/draft.json")
+    print("  GEO/AEO layer applied -> _Workspace/draft.json")
 
 
 if __name__ == "__main__":

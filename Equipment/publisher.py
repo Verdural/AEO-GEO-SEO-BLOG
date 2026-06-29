@@ -10,9 +10,12 @@ def validate(draft: dict) -> list[str]:
     errors = []
     for lang in ("fr", "en"):
         article = draft[lang]
-        if article.get("word_count", 0) < MIN_WORD_COUNT:
+        # Count from actual body — seo/geo stages add content after word_count is set
+        actual_count = len(article.get("body", "").split())
+        article["word_count"] = actual_count
+        if actual_count < MIN_WORD_COUNT:
             errors.append(
-                f"{lang}: word count {article.get('word_count', 0)} below minimum {MIN_WORD_COUNT}"
+                f"{lang}: word count {actual_count} below minimum {MIN_WORD_COUNT}"
             )
         if not article.get("meta_description"):
             errors.append(f"{lang}: missing meta_description")
@@ -64,7 +67,7 @@ def run() -> tuple[str, str]:
     draft = read("draft.json")
     paths = publish(draft)
     for path in paths:
-        print(f"  Published → {path}")
+        print(f"  Published -> {path}")
     return paths
 
 

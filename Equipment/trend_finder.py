@@ -140,7 +140,7 @@ def run() -> None:
             "topics": topics,
         },
     )
-    print(f"  Found {len(topics)} topics → _Workspace/topics.json")
+    print(f"  Found {len(topics)} topics -> _Workspace/topics.json")
 
 
 if __name__ == "__main__":

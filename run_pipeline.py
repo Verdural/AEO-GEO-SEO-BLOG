@@ -43,7 +43,7 @@ def run() -> None:
 
     print(f"\n Done! Published {len(paths)} files:")
     for path in paths:
-        print(f"  → {path}")
+        print(f"  -> {path}")
 
 
 if __name__ == "__main__":

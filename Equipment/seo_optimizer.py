@@ -58,7 +58,7 @@ def run() -> None:
     sop_content = load_sop()
     draft = apply_seo(draft, sop_content)
     write("draft.json", draft)
-    print("  SEO layer applied → _Workspace/draft.json")
+    print("  SEO layer applied -> _Workspace/draft.json")
 
 
 if __name__ == "__main__":

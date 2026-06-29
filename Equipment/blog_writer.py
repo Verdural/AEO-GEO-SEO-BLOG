@@ -116,7 +116,7 @@ def run() -> None:
         "retries": 0,
     }
     write("draft.json", draft)
-    print(f"  Draft written → _Workspace/draft.json ({blog['fr']['word_count']} words FR)")
+    print(f"  Draft written -> _Workspace/draft.json ({blog['fr']['word_count']} words FR)")
 
 
 if __name__ == "__main__":
