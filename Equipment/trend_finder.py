@@ -1,5 +1,4 @@
-import re
-from datetime import datetime
+from datetime import datetime, timezone
 
 from pytrends.request import TrendReq
 
@@ -136,7 +135,7 @@ def run() -> None:
     write(
         "topics.json",
         {
-            "generated_at": datetime.utcnow().isoformat(),
+            "generated_at": datetime.now(timezone.utc).isoformat(),
             "vertical": VERTICAL,
             "topics": topics,
         },
